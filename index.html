@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="राधाकृष्ण किराणा दुकान — व्यवस्थापन प्रणाली. स्टॉक, बिलिंग, रिपोर्ट्स सर्व एकाच ठिकाणी.">
+  <meta name="theme-color" content="#1a237e">
+  <title>🙏 राधाकृष्ण किराणा दुकान</title>
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOGIN PAGE
+       ═══════════════════════════════════════════ -->
+  <div id="login-page">
+    <div class="login-container">
+      <div class="login-header">
+        <img src="assets/radha-krishna.png" alt="राधाकृष्ण" id="login-logo">
+        <h1>राधाकृष्ण किराणा दुकान</h1>
+        <p class="subtitle">🙏 श्री राधाकृष्ण 🙏</p>
+      </div>
+
+      <div class="login-error" id="login-error">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>चुकीचे युजरनेम किंवा पासवर्ड!</span>
+      </div>
+
+      <form class="login-form" id="login-form">
+        <div class="form-group">
+          <label>युजरनेम</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="login-username" placeholder="युजरनेम टाका" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>पासवर्ड</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="पासवर्ड टाका" autocomplete="current-password" required>
+          </div>
+        </div>
+        <button type="submit" class="login-btn" id="login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          लॉगिन करा
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <span class="om">ॐ</span> श्री राधाकृष्ण शरणम् <span class="om">ॐ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       APP SHELL
+       ═══════════════════════════════════════════ -->
+  <div id="app-shell">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/radha-krishna.png" alt="राधाकृष्ण">
+        <h2>राधाकृष्ण किराणा</h2>
+        <p class="tagline">🙏 गुणवत्ता आणि विश्वास</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>डॅशबोर्ड</span>
+        </div>
+        <div class="nav-item" data-page="stock" id="nav-stock">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>स्टॉक व्यवस्थापन</span>
+        </div>
+        <div class="nav-item" data-page="sale" id="nav-sale">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>नवीन बिल</span>
+        </div>
+        <div class="nav-item" data-page="bulksale" id="nav-bulksale">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>बल्क सेल</span>
+        </div>
+        <div class="nav-item" data-page="reports" id="nav-reports">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>रिपोर्ट्स</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>लॉगआउट</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Header Bar -->
+      <header class="header-bar">
+        <div class="header-left">
+          <button class="menu-toggle" id="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="header-title">
+            <h3>राधाकृष्ण किराणा दुकान</h3>
+            <span>व्यवस्थापन प्रणाली</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-date" id="header-date">
+            <i class="fa-regular fa-calendar"></i>
+            <span></span>
+          </div>
+          <div class="header-user">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>मालक</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+
+        <!-- ── DASHBOARD ─────────────────── -->
+        <section class="page-section active" id="page-dashboard">
+          <div class="page-header">
+            <h2><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड</h2>
+          </div>
+          <div class="stats-grid" id="stats-grid">
+            <!-- Populated by dashboard.js -->
+          </div>
+
+          <div class="charts-grid" id="charts-grid">
+            <div class="chart-card">
+              <h3><i class="fa-solid fa-chart-column"></i> गेल्या ७ दिवसांची विक्री</h3>
+              <div class="chart-canvas-wrapper">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3><i class="fa-solid fa-chart-pie"></i> टॉप ५ उत्पादने</h3>
+              <div class="chart-canvas-wrapper">
+                <canvas id="topProductsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions" id="quick-actions">
+            <!-- Populated by dashboard.js -->
+          </div>
+
+          <div class="low-stock-section" id="low-stock-section">
+            <!-- Populated by dashboard.js -->
+          </div>
+        </section>
+
+        <!-- ── STOCK MANAGEMENT ──────────── -->
+        <section class="page-section" id="page-stock">
+          <div class="page-header">
+            <h2><i class="fa-solid fa-boxes-stacked"></i> स्टॉक व्यवस्थापन</h2>
+          </div>
+
+          <div class="stock-form-card">
+            <h3><i class="fa-solid fa-plus-circle"></i> नवीन उत्पादन जोडा</h3>
+            <form id="stock-form">
+              <div class="form-row">
+                <div class="form-group" style="position:relative;">
+                  <label>उत्पादनाचे नाव <span class="required">*</span></label>
+                  <input type="text" id="stock-name" placeholder="उत्पादनाचे नाव टाका..." autocomplete="off" required>
+                  <div class="suggestions-dropdown" id="stock-suggestions"></div>
+                </div>
+                <div class="form-group">
+                  <label>किंमत (₹) <span class="required">*</span></label>
+                  <input type="number" id="stock-price" placeholder="0" min="0" step="0.5" required>
+                </div>
+                <div class="form-group">
+                  <label>प्रमाण <span class="required">*</span></label>
+                  <input type="number" id="stock-qty" placeholder="0" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label>एकक</label>
+                  <select id="stock-unit">
+                    <option value="Kg">किलो (Kg)</option>
+                    <option value="Ltr">लिटर (Ltr)</option>
+                    <option value="Piece">नग (Piece)</option>
+                    <option value="Packet">पॅकेट (Packet)</option>
+                    <option value="Dozen">डझन (Dozen)</option>
+                    <option value="Gram">ग्रॅम (Gram)</option>
+                    <option value="ml">मिली (ml)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold">
+                <i class="fa-solid fa-plus"></i> उत्पादन जोडा
+              </button>
+            </form>
+          </div>
+
+          <div class="table-wrapper">
+            <div class="table-header">
+              <h3><i class="fa-solid fa-list"></i> सर्व उत्पादने</h3>
+              <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="stock-search" placeholder="उत्पादन शोधा...">
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>उत्पादन</th>
+                    <th>किंमत (₹)</th>
+                    <th>प्रमाण</th>
+                    <th>एकक</th>
+                    <th>एकूण विक्री</th>
+                    <th>तारीख</th>
+                    <th>क्रिया</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-table-body">
+                  <!-- Populated by stock.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── NEW SALE ──────────────────── -->
+        <section class="page-section" id="page-sale">
+          <div class="page-header">
+            <h2><i class="fa-solid fa-cart-shopping"></i> नवीन बिल</h2>
+          </div>
+
+          <div class="sale-layout">
+            <div class="sale-search-card">
+              <h3><i class="fa-solid fa-search"></i> उत्पादन शोधा</h3>
+              <div class="autocomplete-wrapper">
+                <input type="text" id="sale-search" placeholder="उत्पादनाचे नाव टाका..." autocomplete="off">
+                <div class="autocomplete-results" id="sale-autocomplete"></div>
+              </div>
+
+              <div class="sale-add-form" id="sale-add-form">
+                <div class="product-info" id="sale-selected-product">
+                  <!-- Filled by sale.js -->
+                </div>
+                <div class="form-row" style="grid-template-columns: 1fr 1fr auto;">
+                  <div class="form-group">
+                    <label>प्रमाण</label>
+                    <input type="number" id="sale-qty" placeholder="0" min="1">
+                  </div>
+                  <div class="form-group">
+                    <label>किंमत (₹)</label>
+                    <input type="number" id="sale-price" readonly>
+                  </div>
+                  <div class="form-group" style="justify-content:flex-end;">
+                    <button type="button" class="btn btn-primary" id="sale-add-btn">
+                      <i class="fa-solid fa-plus"></i> जोडा
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bill-card">
+              <h3><i class="fa-solid fa-receipt"></i> बिल</h3>
+              <div class="bill-table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>उत्पादन</th>
+                      <th>प्रमाण</th>
+                      <th>किंमत</th>
+                      <th>एकूण</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bill-table-body">
+                    <!-- Populated by sale.js -->
+                  </tbody>
+                </table>
+              </div>
+              <div class="bill-total">
+                <span class="label">एकूण रक्कम:</span>
+                <span class="amount" id="bill-total-amount">0</span>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-success" id="complete-sale-btn" style="flex:1;">
+                  <i class="fa-solid fa-check-circle"></i> बिल पूर्ण करा
+                </button>
+                <button class="btn btn-outline" id="clear-bill-btn">
+                  <i class="fa-solid fa-trash"></i> रिकामे करा
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── BULK SALE ─────────────────── -->
+        <section class="page-section" id="page-bulksale">
+          <div class="page-header">
+            <h2><i class="fa-solid fa-layer-group"></i> बल्क सेल</h2>
+            <button class="btn btn-primary" id="bulk-add-row-btn">
+              <i class="fa-solid fa-plus"></i> ओळ जोडा
+            </button>
+          </div>
+
+          <div class="bulk-sale-card">
+            <div id="bulk-rows-container">
+              <!-- Populated by bulksale.js -->
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:10px;">
+              <button class="btn btn-success" id="bulk-process-btn" style="flex:1;">
+                <i class="fa-solid fa-bolt"></i> सर्व विक्री प्रक्रिया करा
+              </button>
+              <button class="btn btn-outline" id="bulk-clear-btn">
+                <i class="fa-solid fa-trash"></i> सर्व रिकामे करा
+              </button>
+            </div>
+
+            <div class="bulk-summary" id="bulk-summary" style="display:none;">
+              <!-- Populated by bulksale.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ── REPORTS ───────────────────── -->
+        <section class="page-section" id="page-reports">
+          <div class="page-header">
+            <h2><i class="fa-solid fa-chart-pie"></i> रिपोर्ट्स</h2>
+          </div>
+
+          <div class="tab-btns" id="report-tabs">
+            <button class="tab-btn active" data-tab="monthly">मासिक रिपोर्ट</button>
+            <button class="tab-btn" data-tab="yearly">वार्षिक रिपोर्ट</button>
+            <button class="tab-btn" data-tab="product">उत्पादन रिपोर्ट</button>
+          </div>
+
+          <div id="report-content">
+            <!-- Populated by reports.js -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       EDIT PRODUCT MODAL
+       ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square" style="color:var(--accent-gold);margin-right:8px;"></i> उत्पादन संपादित करा</h3>
+        <button class="modal-close" id="edit-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" id="edit-product-id">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>उत्पादनाचे नाव</label>
+          <input type="text" id="edit-name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>किंमत (₹)</label>
+            <input type="number" id="edit-price" min="0" step="0.5" required>
+          </div>
+          <div class="form-group">
+            <label>प्रमाण</label>
+            <input type="number" id="edit-qty" min="0" required>
+          </div>
+          <div class="form-group">
+            <label>एकक</label>
+            <select id="edit-unit">
+              <option value="Kg">किलो (Kg)</option>
+              <option value="Ltr">लिटर (Ltr)</option>
+              <option value="Piece">नग (Piece)</option>
+              <option value="Packet">पॅकेट (Packet)</option>
+              <option value="Dozen">डझन (Dozen)</option>
+              <option value="Gram">ग्रॅम (Gram)</option>
+              <option value="ml">मिली (ml)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">
+            <i class="fa-solid fa-save"></i> जतन करा
+          </button>
+          <button type="button" class="btn btn-outline" id="edit-cancel-btn">रद्द करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/sale.js"></script>
+  <script src="js/bulksale.js"></script>
+  <script src="js/reports.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.log('SW registration failed:', err));
+    }
+  </script>
+
+</body>
+</html>

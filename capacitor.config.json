@@ -1,0 +1,11 @@
+{
+  "appId": "com.radhakrishna.grocery",
+  "appName": "Radhakrishna Grocery",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#1a237e"
+  }
+}
